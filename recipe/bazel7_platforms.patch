@@ -1,0 +1,23 @@
+Use @platforms constraint labels; bazel 7 removed @bazel_tools//platforms
+
+--- a/bazel/BUILD
++++ b/bazel/BUILD
+@@ -24,15 +24,15 @@
+ 
+ config_setting(
+     name = "linux",
+-    constraint_values = ["@bazel_tools//platforms:linux"],
++    constraint_values = ["@platforms//os:linux"],
+ )
+ 
+ config_setting(
+     name = "apple",
+-    constraint_values = ["@bazel_tools//platforms:osx"],
++    constraint_values = ["@platforms//os:osx"],
+ )
+ 
+ config_setting(
+     name = "windows",
+-    constraint_values = ["@bazel_tools//platforms:windows"],
++    constraint_values = ["@platforms//os:windows"],
+ )

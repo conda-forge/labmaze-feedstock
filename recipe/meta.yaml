@@ -15,9 +15,10 @@ source:
     - unvendor_deps.patch
     - bazel_force_cxx17.patch  # [win]
     - fix_python_312.patch
+    - bazel7_platforms.patch   # [not win]
 
 build:
-  number: 13
+  number: 14
   # Only an header-only part of abseil is used
   ignore_run_exports:
     - libabseil
@@ -31,8 +32,9 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
-    - bazel 5
-    - bazel-toolchain  # [not win]
+    - bazel 5                    # [win]
+    - bazel 7.*                  # [not win]
+    - bazel-toolchain >=0.5.13   # [not win]
 
   host:
     - pybind11
