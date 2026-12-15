@@ -31,8 +31,9 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
-    - bazel 5
-    - bazel-toolchain  # [not win]
+    - bazel 5                    # [win]
+    - bazel 7.*                  # [not win]
+    - bazel-toolchain >=0.5.13   # [not win]
 
   host:
     - pybind11
