@@ -11,8 +11,19 @@ find "${BUILD_PREFIX}/share/bazel/install" -type f -exec touch -m -t "$(( $(date
 
 source gen-bazel-toolchain
 
+# bazel-toolchain >=0.5 loads @rules_cc and @platforms, which labmaze's
+# WORKSPACE does not provide.
+cat > MODULE.bazel <<EOF
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_cc", version = "0.2.15")
+EOF
+
 cat >> .bazelrc <<EOF
 build --crosstool_top=//bazel_toolchain:toolchain
+build --platforms=//bazel_toolchain:target_platform
+build --host_platform=//bazel_toolchain:build_platform
+build --extra_toolchains=//bazel_toolchain:cc_cf_toolchain
+build --extra_toolchains=//bazel_toolchain:cc_cf_host_toolchain
 build --logging=6
 build --verbose_failures
 build --toolchain_resolution_debug
