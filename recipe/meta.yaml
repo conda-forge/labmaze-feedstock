@@ -15,6 +15,7 @@ source:
     - unvendor_deps.patch
     - bazel_force_cxx17.patch  # [win]
     - fix_python_312.patch
+    - bazel7_platforms.patch   # [not win]
 
 build:
   number: 14
