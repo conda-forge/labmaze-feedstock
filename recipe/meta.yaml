@@ -18,7 +18,7 @@ source:
     - bazel7_platforms.patch   # [not win]
 
 build:
-  number: 15
+  number: 16
   # Only an header-only part of abseil is used
   ignore_run_exports:
     - libabseil
